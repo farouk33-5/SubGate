@@ -1,33 +1,97 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Whop Access</title>
+<meta charset="UTF-8">
+<title>SubGate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  font-family: Arial;
+  background:#0f172a;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.container{
+  background:#020617;
+  padding:20px;
+  border-radius:12px;
+  width:90%;
+  max-width:400px;
+}
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  color:white;
+  font-size:16px;
+}
+.success{
+  margin-top:10px;
+  color:#22c55e;
+}
+.error{
+  margin-top:10px;
+  color:#ef4444;
+}
+</style>
 </head>
+
 <body>
-  <h2>Login with Email</h2>
 
-  <input id="email" placeholder="Enter your email" />
+<div class="container">
+<h2>SubGate – Whop Access Checker</h2>
 
-  <button onclick="login()">Login</button>
+<input id="email" placeholder="Enter Whop Email">
 
-  <p id="result"></p>
+<select id="plan">
+  <option value="">Select Plan</option>
+  <option value="basic">Basic Plan</option>
+  <option value="premium">Premium Plan</option>
+</select>
 
-  <script>
-    async function login() {
-      const email = document.getElementById("email").value;
+<button onclick="check()">Check Access</button>
 
-      const res = await fetch("/api/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email })
-      });
+<p id="status"></p>
+</div>
 
-      const data = await res.json();
+<script>
+function check(){
 
-      document.getElementById("result").innerText = data.message;
-    }
-  </script>
+ let email=document.getElementById("email").value;
+ let plan=document.getElementById("plan").value;
+ let status=document.getElementById("status");
+
+ if(email=="" || plan==""){
+   status.innerHTML="Please fill all fields";
+   status.className="error";
+   return;
+ }
+
+ // Simulation logic
+ if(email.includes("@") && plan==="premium"){
+   status.innerHTML="User HAS VALID ACCESS ✅";
+   status.className="success";
+ } else{
+   status.innerHTML="No valid subscription ❌";
+   status.className="error";
+ }
+}
+</script>
+
 </body>
 </html>
